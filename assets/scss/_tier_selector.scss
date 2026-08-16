@@ -1,0 +1,75 @@
+// Hot / Cold / Ice tier picker
+
+.cs-tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cs-tier-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border: 1px solid $cs-border-color;
+    border-radius: $cs-card-radius;
+    background: #fff;
+    cursor: pointer;
+    transition: outline-color $cs-transition-speed ease, box-shadow $cs-transition-speed ease;
+    outline: 0 solid transparent;
+    outline-offset: $cs-active-border-width;
+
+    &:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    &[data-tier="hot"].cs-tier-btn--active {
+        outline: $cs-active-border-width solid $cs-tier-hot-color;
+    }
+
+    &[data-tier="cold"].cs-tier-btn--active {
+        outline: $cs-active-border-width solid $cs-tier-cold-color;
+    }
+
+    &[data-tier="ice"].cs-tier-btn--active {
+        outline: $cs-active-border-width solid $cs-tier-ice-color;
+    }
+}
+
+.cs-tier-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.cs-tier-label {
+    font-weight: 600;
+}
+
+.cs-tier-desc {
+    font-size: 0.85rem;
+    color: $cs-text-muted;
+}
+
+.cs-tier-native {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+
+    &::before {
+        content: "Native: ";
+        font-weight: 400;
+        text-transform: none;
+    }
+
+    &::after {
+        content: attr(data-tier-native);
+    }
+}
