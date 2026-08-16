@@ -1,0 +1,28 @@
+// -------------------------------------------------------------------------
+// Cloud for Storage — design tokens
+// -------------------------------------------------------------------------
+
+$cs-active-border-width: 2px;
+$cs-card-radius: 8px;
+$cs-transition-speed: 200ms;
+
+// Abstract tier colours
+$cs-tier-hot-color: #e74c3c;
+$cs-tier-cold-color: #3498db;
+$cs-tier-ice-color: #9b59b6;
+
+// Provider brand colours
+$cs-aws-color: #ff9900;
+$cs-azure-color: #0078d4;
+$cs-gcp-color: #4285f4;
+
+// Status colours
+$cs-status-ok: #2ecc71;
+$cs-status-ok-text: #27ae60;
+$cs-status-error: #e74c3c;
+$cs-status-error-text: #c0392b;
+
+// Neutral palette (aligned with GLPI 11 Bootstrap 5)
+$cs-border-color: #dee2e6;
+$cs-text-muted: #6c757d;
+$cs-bg-subtle: #f8f9fa;
