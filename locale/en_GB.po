@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Cloud for Storage 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/pluginsGLPI/cloud4storage/issues\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Cloud Storage"
+msgstr "Cloud Storage"
+
+msgid "This document is stored locally."
+msgstr "This document is stored locally."
+
+msgid "Object key"
+msgstr "Object key"
+
+msgid "Original filename"
+msgstr "Original filename"
+
+msgid "SHA1 checksum"
+msgstr "SHA1 checksum"
+
+msgid "Size"
+msgstr "Size"
+
+msgid "bytes"
+msgstr "bytes"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Cloud for Storage is not configured yet. Select a provider and set its credentials."
+msgstr "Cloud for Storage is not configured yet. Select a provider and set its credentials."
+
+msgid "Cloud for Storage — Configuration"
+msgstr "Cloud for Storage — Configuration"
+
+msgid "Storage provider"
+msgstr "Storage provider"
+
+msgid "Storage tier"
+msgstr "Storage tier"
+
+msgid "Hot"
+msgstr "Hot"
+
+msgid "Cold"
+msgstr "Cold"
+
+msgid "Ice"
+msgstr "Ice"
+
+msgid "Frequently accessed data, lowest access latency, highest cost."
+msgstr "Frequently accessed data, lowest access latency, highest cost."
+
+msgid "Infrequently accessed data with lower storage cost."
+msgstr "Infrequently accessed data with lower storage cost."
+
+msgid "Long-term archival data, lowest cost, slow retrieval."
+msgstr "Long-term archival data, lowest cost, slow retrieval."
+
+msgid "Amazon S3"
+msgstr "Amazon S3"
+
+msgid "Azure Blob Storage"
+msgstr "Azure Blob Storage"
+
+msgid "Google Cloud Storage"
+msgstr "Google Cloud Storage"
+
+msgid "Region"
+msgstr "Region"
+
+msgid "Bucket"
+msgstr "Bucket"
+
+msgid "IAM Role ARN (optional)"
+msgstr "IAM Role ARN (optional)"
+
+msgid "Authentication uses the standard AWS credential chain (instance profile, ECS task role or environment)."
+msgstr "Authentication uses the standard AWS credential chain (instance profile, ECS task role or environment)."
+
+msgid "Storage account name"
+msgstr "Storage account name"
+
+msgid "Container"
+msgstr "Container"
+
+msgid "Tenant ID"
+msgstr "Tenant ID"
+
+msgid "Client ID"
+msgstr "Client ID"
+
+msgid "Client secret"
+msgstr "Client secret"
+
+msgid "Uses an Entra ID (Azure AD) app registration. The \"Storage Blob Data Delegator\" role is required for signed URLs."
+msgstr "Uses an Entra ID (Azure AD) app registration. The \"Storage Blob Data Delegator\" role is required for signed URLs."
+
+msgid "Project ID"
+msgstr "Project ID"
+
+msgid "Service account JSON path (optional)"
+msgstr "Service account JSON path (optional)"
+
+msgid "Service account JSON (inline, optional)"
+msgstr "Service account JSON (inline, optional)"
+
+msgid "Leave the JSON path empty to use Application Default Credentials."
+msgstr "Leave the JSON path empty to use Application Default Credentials."
+
+msgid "Test connection"
+msgstr "Test connection"
+
+msgid "Options"
+msgstr "Options"
+
+msgid "Object key prefix (optional)"
+msgstr "Object key prefix (optional)"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Leave empty to keep the current value."
+msgstr "Leave empty to keep the current value."
+
+msgid "Configuration saved."
+msgstr "Configuration saved."
+
+msgid "A valid provider must be selected."
+msgstr "A valid provider must be selected."
+
+msgid "A valid storage tier must be selected."
+msgstr "A valid storage tier must be selected."
+
+msgid "AWS region is required and must look like \"us-east-1\"."
+msgstr "AWS region is required and must look like \"us-east-1\"."
+
+msgid "AWS bucket name is invalid."
+msgstr "AWS bucket name is invalid."
+
+msgid "Azure storage account name is invalid."
+msgstr "Azure storage account name is invalid."
+
+msgid "Azure container name is invalid."
+msgstr "Azure container name is invalid."
+
+msgid "GCP project ID is invalid."
+msgstr "GCP project ID is invalid."
+
+msgid "GCP bucket name is invalid."
+msgstr "GCP bucket name is invalid."
