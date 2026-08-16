@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Cloud for Storage 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/pluginsGLPI/cloud4storage/issues\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Cloud Storage"
+msgstr "Armazenamento em Nuvem"
+
+msgid "This document is stored locally."
+msgstr "Este documento está armazenado localmente."
+
+msgid "Object key"
+msgstr "Chave do objeto"
+
+msgid "Original filename"
+msgstr "Nome de arquivo original"
+
+msgid "SHA1 checksum"
+msgstr "Soma de verificação SHA1"
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "bytes"
+msgstr "bytes"
+
+msgid "Download"
+msgstr "Baixar"
+
+msgid "Cloud for Storage is not configured yet. Select a provider and set its credentials."
+msgstr "O Cloud for Storage ainda não está configurado. Selecione um provedor e defina suas credenciais."
+
+msgid "Cloud for Storage — Configuration"
+msgstr "Cloud for Storage — Configuração"
+
+msgid "Storage provider"
+msgstr "Provedor de armazenamento"
+
+msgid "Storage tier"
+msgstr "Camada de armazenamento"
+
+msgid "Hot"
+msgstr "Quente"
+
+msgid "Cold"
+msgstr "Frio"
+
+msgid "Ice"
+msgstr "Gelo"
+
+msgid "Frequently accessed data, lowest access latency, highest cost."
+msgstr "Dados acessados com frequência, menor latência de acesso, maior custo."
+
+msgid "Infrequently accessed data with lower storage cost."
+msgstr "Dados acessados com pouca frequência, com menor custo de armazenamento."
+
+msgid "Long-term archival data, lowest cost, slow retrieval."
+msgstr "Dados de arquivamento de longo prazo, menor custo, recuperação lenta."
+
+msgid "Amazon S3"
+msgstr "Amazon S3"
+
+msgid "Azure Blob Storage"
+msgstr "Azure Blob Storage"
+
+msgid "Google Cloud Storage"
+msgstr "Google Cloud Storage"
+
+msgid "Region"
+msgstr "Região"
+
+msgid "Bucket"
+msgstr "Bucket"
+
+msgid "IAM Role ARN (optional)"
+msgstr "ARN do IAM Role (opcional)"
+
+msgid "Authentication uses the standard AWS credential chain (instance profile, ECS task role or environment)."
+msgstr "A autenticação usa a cadeia de credenciais padrão da AWS (perfil de instância, função de tarefa ECS ou ambiente)."
+
+msgid "Storage account name"
+msgstr "Nome da conta de armazenamento"
+
+msgid "Container"
+msgstr "Contêiner"
+
+msgid "Tenant ID"
+msgstr "ID do locatário"
+
+msgid "Client ID"
+msgstr "ID do cliente"
+
+msgid "Client secret"
+msgstr "Segredo do cliente"
+
+msgid "Uses an Entra ID (Azure AD) app registration. The \"Storage Blob Data Delegator\" role is required for signed URLs."
+msgstr "Usa um registro de aplicativo Entra ID (Azure AD). A função \"Storage Blob Data Delegator\" é necessária para URLs assinadas."
+
+msgid "Project ID"
+msgstr "ID do projeto"
+
+msgid "Service account JSON path (optional)"
+msgstr "Caminho do JSON da conta de serviço (opcional)"
+
+msgid "Service account JSON (inline, optional)"
+msgstr "JSON da conta de serviço (inline, opcional)"
+
+msgid "Leave the JSON path empty to use Application Default Credentials."
+msgstr "Deixe o caminho do JSON vazio para usar as credenciais padrão do aplicativo."
+
+msgid "Test connection"
+msgstr "Testar conexão"
+
+msgid "Options"
+msgstr "Opções"
+
+msgid "Object key prefix (optional)"
+msgstr "Prefixo da chave do objeto (opcional)"
+
+msgid "Save"
+msgstr "Salvar"
+
+msgid "Leave empty to keep the current value."
+msgstr "Deixe vazio para manter o valor atual."
+
+msgid "Configuration saved."
+msgstr "Configuração salva."
+
+msgid "A valid provider must be selected."
+msgstr "Um provedor válido deve ser selecionado."
+
+msgid "A valid storage tier must be selected."
+msgstr "Uma camada de armazenamento válida deve ser selecionada."
+
+msgid "AWS region is required and must look like \"us-east-1\"."
+msgstr "A região AWS é obrigatória e deve ter o formato \"us-east-1\"."
+
+msgid "AWS bucket name is invalid."
+msgstr "O nome do bucket AWS é inválido."
+
+msgid "Azure storage account name is invalid."
+msgstr "O nome da conta de armazenamento Azure é inválido."
+
+msgid "Azure container name is invalid."
+msgstr "O nome do contêiner Azure é inválido."
+
+msgid "GCP project ID is invalid."
+msgstr "O ID do projeto GCP é inválido."
+
+msgid "GCP bucket name is invalid."
+msgstr "O nome do bucket GCP é inválido."

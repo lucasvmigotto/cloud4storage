@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="AWS">
+  <rect width="48" height="48" rx="8" fill="#ff9900"/>
+  <path d="M12 33c8-3 15-2 22 1" fill="none" stroke="#252f3e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M12 24c8-3 15-2 22 1" fill="none" stroke="#252f3e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M15 15c4-1 7-1 10 0" fill="none" stroke="#252f3e" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Google Cloud">
+  <rect width="48" height="48" rx="8" fill="#ffffff" stroke="#dee2e6"/>
+  <path d="M24 14a9 9 0 0 0-8.6 6H24l7.2 6.2A9 9 0 0 0 24 14z" fill="#4285f4"/>
+  <path d="M15.4 20a9 9 0 0 0 0 8l5.2-4z" fill="#ea4335"/>
+  <path d="M24 14v12h9.2a9 9 0 0 0-9.2-12z" fill="#34a853"/>
+  <path d="M15.4 28a9 9 0 0 0 8.6 6 9 9 0 0 0 7.2-4h-8.6z" fill="#fbbc05"/>
+</svg>
