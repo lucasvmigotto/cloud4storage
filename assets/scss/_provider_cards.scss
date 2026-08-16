@@ -1,0 +1,101 @@
+// Provider selection card widget
+
+.cs-provider-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cs-provider-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    border: 1px solid $cs-border-color;
+    border-radius: $cs-card-radius;
+    background: #fff;
+    cursor: pointer;
+    transition: outline-color $cs-transition-speed ease, box-shadow $cs-transition-speed ease;
+    outline: 0 solid transparent;
+    outline-offset: $cs-active-border-width;
+
+    &:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    // Use outline (not border) for the selection ring so layout does not shift.
+    &--active {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    &[data-provider-card="aws"].cs-provider-card--active {
+        outline: $cs-active-border-width solid $cs-aws-color;
+    }
+
+    &[data-provider-card="azure"].cs-provider-card--active {
+        outline: $cs-active-border-width solid $cs-azure-color;
+    }
+
+    &[data-provider-card="gcp"].cs-provider-card--active {
+        outline: $cs-active-border-width solid $cs-gcp-color;
+    }
+}
+
+.cs-provider-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cs-provider-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.cs-provider-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.cs-provider-section {
+    border-left: 3px solid $cs-border-color;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    background: $cs-bg-subtle;
+    border-radius: $cs-card-radius;
+
+    &[data-provider="aws"] {
+        border-left-color: $cs-aws-color;
+    }
+
+    &[data-provider="azure"] {
+        border-left-color: $cs-azure-color;
+    }
+
+    &[data-provider="gcp"] {
+        border-left-color: $cs-gcp-color;
+    }
+}
+
+.cs-section-title {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.cs-fieldset-legend {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0 0.5rem;
+}
+
+.cs-hidden {
+    display: none;
+}
