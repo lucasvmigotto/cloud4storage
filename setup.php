@@ -9,7 +9,7 @@
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 2 of the License, or
+ * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
  * This program is distributed in the hope that it will be useful,
@@ -21,7 +21,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  * -------------------------------------------------------------------------
  * @copyright Copyright (C) 2026 __AUTHOR__
- * @license   GPL-2.0-or-later https://www.gnu.org/licenses/gpl-2.0.html
+ * @license   GPL-3.0-or-later https://www.gnu.org/licenses/gpl-3.0.html
  * @link      https://github.com/pluginsGLPI/cloud4storage
  * -------------------------------------------------------------------------
  */
@@ -110,7 +110,7 @@ function plugin_version_cloud4storage(): array
         'name'         => 'Cloud for Storage',
         'version'      => PLUGIN_CLOUD4STORAGE_VERSION,
         'author'       => '__AUTHOR__',
-        'license'      => 'GPL-2.0-or-later',
+        'license'      => 'GPL-3.0-or-later',
         'homepage'     => 'https://github.com/pluginsGLPI/cloud4storage',
         'requirements' => [
             'glpi' => [

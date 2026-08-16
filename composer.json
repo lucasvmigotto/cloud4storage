@@ -2,7 +2,7 @@
     "name": "pluginsglpi/cloud4storage",
     "description": "GLPI 11 plugin — store documents in AWS S3, Azure Blob Storage, or GCP Cloud Storage",
     "type": "library",
-    "license": "GPL-2.0-or-later",
+    "license": "GPL-3.0-or-later",
     "authors": [
         {
             "name": "__AUTHOR__"

@@ -193,4 +193,4 @@ APIs:
 
 ## License
 
-GPL-2.0-or-later. See the headers of the individual files.
+GPL-3.0-or-later. See the headers of the individual files.
