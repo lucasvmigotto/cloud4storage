@@ -1,0 +1,60 @@
+name: "Build and Release"
+
+on:
+  push:
+    branches:
+      - "main"
+
+permissions:
+  contents: "write"
+
+jobs:
+  build-and-release:
+    name: "Build plugin and create GitHub Release"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Extract plugin version from setup.php"
+        id: "version"
+        run: |
+          VERSION=$(cat setup.php | grep _"VERSION', '" | cut -d "'" -f 4)
+          if [ -z "${VERSION}" ]; then
+            echo "::error::Could not extract version from setup.php" >&2
+            exit 1
+          fi
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "Plugin version: ${VERSION}"
+
+      - name: "Set up PHP 8.2"
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: sodium, mbstring, json
+          tools: composer:v2
+
+      - name: "Set up Bun"
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.x"
+
+      - name: "Install dependencies & build"
+        run: make deps build
+
+      - name: "Run tests"
+        run: make test
+
+      - name: "Create release archive"
+        run: make dist
+
+      - name: "Create GitHub Release"
+        uses: "softprops/action-gh-release@v2"
+        with:
+          tag_name: "${{ steps.version.outputs.version }}"
+          name: "cloud4store v${{ steps.version.outputs.version }}"
+          body: |
+            **SHA256**: `${{ steps.package.outputs.checksum }}`
+          files: |
+            dist/*.tar.bz2
+            dist/*.sha256
+          generate_release_notes: true
