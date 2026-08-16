@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Azure">
+  <rect width="48" height="48" rx="8" fill="#0078d4"/>
+  <path d="M20 13h11l-7 21h-6l-8-16z" fill="#ffffff" opacity="0.9"/>
+  <path d="M33 14l-8 26 9 0 4-26z" fill="#50e6ff"/>
+</svg>
