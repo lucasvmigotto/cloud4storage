@@ -1,0 +1,20 @@
+# Dependencies
+/vendor/
+/node_modules/
+composer.lock
+
+# Build artefacts (regenerated with `bun run build`)
+/css/cloud4storage.css
+/js/cloud4storage.min.js
+/dist_ts/
+
+# Release
+/dist/
+*.tar.bz2
+*.sha256
+
+# Tooling
+.php-cs-fixer.cache
+.phpunit.result.cache
+phpunit.cache
+/reports/
