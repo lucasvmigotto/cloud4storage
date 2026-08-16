@@ -1,38 +1,42 @@
 # syntax=docker/dockerfile:1
 
 ARG GLPI_VERSION=11
-ARG BUN_VERSION="1-debian13-dev"
 ARG COMPOSER_VERSION="2-debian13-php8.4-dev"
 
-FROM dhi.io/bun:${BUN_VERSION} AS frontend
+# ---------------------------------------------------------------------------
+# Builder: assemble the self-contained plugin archive with `make dist`.
+# Requires make, Bun (frontend) and Composer (PHP dependencies).
+# ---------------------------------------------------------------------------
+FROM dhi.io/composer:${COMPOSER_VERSION} AS builder
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends make curl unzip ca-certificates \
+    && curl -fsSL https://bun.sh/install | bash \
+    && mv /root/.bun/bin/bun /usr/local/bin/bun \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
 
-COPY ./public /src/public/
+COPY . .
 
-RUN --mount=type=bind,source=package.json,target=package.json \
-    --mount=type=bind,source=bun.lock,target=bun.lock \
-    --mount=type=bind,source=tsconfig.json,target=tsconfig.json \
-    --mount=type=bind,source=scripts,target=scripts \
-    bun install --frozen-lockfile \
-    && bun run build
+RUN make dist
 
-FROM dhi.io/composer:${COMPOSER_VERSION} AS backend
+# ---------------------------------------------------------------------------
+# Runtime image.
+# ---------------------------------------------------------------------------
+FROM glpi/glpi:${GLPI_VERSION}
 
 ARG COOKIE_SECURE="1"
 ARG COOKIE_HTTPONLY="1"
 ARG COOKIE_SAMESITE="Lax"
 
-WORKDIR /app
+# Extract the archive produced by `make dist` into the plugins directory.
+COPY --from=builder /src/dist/cloud4storage-*.tar.bz2 /tmp/
+RUN tar -xjf /tmp/cloud4storage-*.tar.bz2 -C /var/www/glpi/plugins/ \
+    && rm -f /tmp/cloud4storage-*.tar.bz2
 
-RUN --mount=type=bind,source=composer.json,target=composer.json \
-    --mount=type=bind,source=composer.lock,target=composer.lock \
-    composer install \
-    --no-dev \
-    --no-interaction \
-    --no-scripts \
-    --optimize-autoloader \
-    && cat <<EOF > local_define.php
+# Cookie/session hardening.
+RUN cat <<EOF > /var/www/glpi/config/local_define.php
 <?php
     ini_set('session.cookie_secure', ${COOKIE_SECURE});
     ini_set('session.cookie_httponly', ${COOKIE_HTTPONLY});
@@ -42,20 +46,3 @@ RUN --mount=type=bind,source=composer.json,target=composer.json \
         \$_SERVER['SERVER_PORT'] = 443;
     }
 EOF
-
-FROM glpi/glpi:${GLPI_VERSION}
-
-COPY --chown=www-data:www-data \
-    . /var/www/glpi/plugins/cloud4storage/
-
-COPY --from=backend \
-    --chown=www-data:www-data \
-    /app/vendor/ /var/www/glpi/plugins/cloud4storage/vendor/
-
-COPY --from=backend \
-    --chown=www-data:www-data \
-    /app/local_define.php /var/www/glpi/config/local_define.php
-
-COPY --from=frontend \
-    --chown=www-data:www-data \
-    /src/public/dist/ /var/www/glpi/plugins/cloud4storage/public/dist/

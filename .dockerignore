@@ -1,4 +1,4 @@
-# Keep secrets, local tooling and build artifacts out of the image context.
+# Keep secrets and local tooling out of the Docker build context.
 .env
 .env.*
 !.env.example
@@ -8,29 +8,16 @@
 .gitignore
 .devcontainer
 
+# Dependencies are installed inside the builder stage.
 node_modules
 vendor
 
-# Frontend build artifacts are produced by the dedicated build stage and
-# copied explicitly; do not ship sources' intermediate output via `COPY .`.
-public/dist
+# Build output is produced inside the builder stage.
+dist
 
-# Dev-only tooling & metadata
+# Dev-only metadata
 tests
-tools
-Makefile
 *.log
-*.md
 docker-compose.yml
 Dockerfile
-.php-cs-fixer.php
-phpstan.neon
-phpunit.xml
-psalm.xml
-rector.php
-eslint.config.mjs
-.stylelintrc.js
-.twig_cs.dist.php
-
-// Cookie SameSite must be defined as Lax
 local_define.php
